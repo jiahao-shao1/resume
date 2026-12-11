@@ -4,7 +4,7 @@
 
 \documentclass[11pt]{article}
 
-\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage[letterpaper, top=0.72in, bottom=0.72in, left=0.85in, right=0.85in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \usepackage{titlesec}
 \usepackage{enumitem}
@@ -13,12 +13,14 @@
 
 \pagenumbering{gobble}
 \setlength{\parindent}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
 
 % Section formatting: bold title with horizontal rule below
 \titleformat{\section}
   {\Large\bfseries}
   {}{0em}{}[\vspace{-6pt}\rule{\textwidth}{0.4pt}]
-\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
 
 % Two-column entry: bold title left, right-aligned date
 \newcommand{\cventry}[2]{%
@@ -40,7 +42,7 @@
 %---------- EDUCATION ----------
 \section*{Education}
 
-\cventry{The Hong Kong University of Science and Technology}{Sep. 2026 (Incoming)}
+\cventry{The Hong Kong University of Science and Technology}{Sep. 2026 -- Present}
 Ph.D. in Computer Science\\
 Advisor: \href{https://justimyhxu.github.io/}{Yinghao Xu}
 
@@ -56,6 +58,11 @@ Advisor: \href{https://yiyiliao.github.io/}{Yiyi Liao}
 \cventry{Robbyant}{May 2026 -- Present}
 Research Intern\\
 Host: \href{https://justimyhxu.github.io/}{Yinghao Xu}
+\begin{itemize}[leftmargin=1.5em, topsep=3pt, itemsep=2pt, parsep=0pt]
+  \item \textbf{Robot-Use Agent Post-Training:} Core contributor to long-context agentic post-training (SFT, rejection fine-tuning / RFT, and failure-conditioned Guided-DAgger) for dense and large-scale MoE VLMs on long-horizon manipulation, covering multi-turn closed-loop tool use, physical-prior guided trajectory synthesis, and CoT curation.
+  \item \textbf{Agent Harness \& Closed-Loop Systems:} Built a unified cross-embodiment manipulation harness (synchronized dual-arm primitives, IK diagnostics) and a distributed multi-GPU simulation pool across 8 heterogeneous robotics benchmarks; scaled long-context MoE VLM training and high-throughput multi-node serving for closed-loop rollout and evaluation.
+  \item \textbf{LingBot-VA 2.0 (Hierarchical VLM Planner):} Trained the high-level VLM planner (System 2) and deployed it in closed loop with the low-level video-action policy (System 1).
+\end{itemize}
 
 \vspace{6pt}
 
@@ -65,7 +72,7 @@ Host: \href{https://shenyujun.github.io/}{Yujun Shen}
 
 \vspace{6pt}
 
-\cventry{Zhejiang University}{Jul. 2023 -- Present}
+\cventry{Zhejiang University}{Jul. 2023 -- May 2026}
 Research Assistant\\
 Advisor: \href{https://yiyiliao.github.io/}{Yiyi Liao}
 
@@ -79,10 +86,18 @@ My long-term research goal is to build a general-purpose agent that can understa
 
 (* Equal Contribution; $\dagger$ Equal Advising)
 
-\begin{enumerate}[label={[\arabic*]},leftmargin=*,itemsep=4pt]
+\begin{enumerate}[label={[\arabic*]},leftmargin=*,itemsep=2.5pt]
   \item \me{Jiahao Shao}, Yuanbo Yang, Yiyi Liao, Yujun Shen, Ceyuan Yang$\dagger$, Yinghao Xu$\dagger$,
   ``Thinking With Tools, Not With Pixels: Tool Calls as Text Scaffolds for Visual Reasoning'',
-  \textit{Under review}, 2026.
+  arXiv preprint, 2026.
+
+  \item Qihang Zhang, Lin Li, Luyao Zhang, Shuai Yang, Yiming Luo, Shuaiting Li, Ruilin Wang, Junke Wang, \me{Jiahao Shao}, et al.,
+  ``Native Video-Action Pretraining for Generalizable Robot Control'' (\textit{LingBot-VA 2.0}),
+  arXiv preprint, 2026.
+
+  \item Shuailei Ma*, Jiaqi Liao*, Xinyang Wang*, Jingjing Wang*, \ldots, \me{Jiahao Shao}, et al.,
+  ``Scaling Mixture-of-Experts Video Pretraining for Embodied Intelligence'' (\textit{LingBot-Video}),
+  arXiv preprint, 2026.
 
   \item Yuanbo Yang, \me{Jiahao Shao}, Yiyi Liao, Jun Gao,
   ``From a Spiral to a Sink: How Positional Encoding Shapes Attention Sinks in Diffusion Transformers'',
